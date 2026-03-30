@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App de Clima com SVG</title>
+    <title>App de Clima</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -17,12 +18,12 @@
         </div>
 
         <div id="resultado" class="resultado oculto">
-            <h2 id="localizacao"></h2>
-            <img id="imgIconeClima" src="" alt="Ícone do tempo" class="icone-tempo oculto">
+            <p id="dataHora" class="data-hora"></p> <h2 id="localizacao"></h2>
+            <div class="clima-info">
+            <i id="iconeClima" class="wi"></i> <p id="descricaoClima" class="descricao"></p> </div>
             <p class="temperatura"><span id="valorTemperatura"></span>°C</p>
-            <p id="mensagemErro" class="erro"></p>
+            <p id="mensagemErro" class="erro"></p>       
         </div>
-    </div>
 
     <script src="assets/js/api.js"></script>
 </body>

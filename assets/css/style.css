@@ -36,6 +36,57 @@ body {
     color: var(--blue-900);
 }
 
+/* Variáveis para facilitar a manutenção */
+body.dark-mode {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --text-primary: #f8fafc; /* Branco acinzentado para leitura confortável */
+    --text-secondary: #cbd5e1; /* Cinza claro para detalhes */
+    --container-bg: rgba(30, 41, 59, 0.7);
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Aplicação das cores no Dark Mode */
+body.dark-mode {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+}
+
+body.dark-mode .container {
+    background: var(--container-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Garante que títulos e textos importantes fiquem claros */
+body.dark-mode h1, 
+body.dark-mode #localizacao, 
+body.dark-mode .temperatura,
+body.dark-mode #descricaoClima {
+    color: #ffffff;
+}
+
+body.dark-mode .data-hora {
+    color: var(--text-secondary);
+}
+
+/* Ajuste no Input para não sumir no fundo escuro */
+body.dark-mode input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+body.dark-mode input::placeholder {
+    color: #94a3b8;
+}
+
+/* Ícone do Clima no Dark Mode */
+body.dark-mode #iconeClima {
+    color: #e9d5ff; /* Um lilás bem claro para o corpo do ícone */
+    text-shadow: 0 0 25px rgba(168, 85, 247, 0.6), /* Brilho principal lilás */
+                 0 0 10px rgba(168, 85, 247, 0.4); /* Brilho secundário para suavizar */
+}
+
 .container {
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
@@ -117,12 +168,23 @@ button:active {
     animation: fadeIn 0.6s ease-out;
 }
 
-.icone-tempo {
-    width: 150px; /* Ícone um pouco maior para preencher o novo espaço */
-    height: 150px;
-    margin: 15px auto;
+.data-hora {
+    font-size: 0.9rem;
+    text-transform: capitalize;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+}
+
+#iconeClima {
+    font-size: 5rem;
+    margin: 20px 0;
     display: block;
-    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.1));
+}
+
+.descricao {
+    font-size: 1.2rem;
+    text-transform: capitalize;
+    font-weight: 500;
 }
 
 .temperatura {
