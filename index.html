@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Clima com SVG</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Previsão do Tempo</h1>
+        
+        <div class="busca">
+            <input type="text" id="inputCidade" placeholder="Digite a cidade...">
+            <button id="btnBuscar">Buscar</button>
+        </div>
+
+        <div id="resultado" class="resultado oculto">
+            <h2 id="localizacao"></h2>
+            <img id="imgIconeClima" src="" alt="Ícone do tempo" class="icone-tempo oculto">
+            <p class="temperatura"><span id="valorTemperatura"></span>°C</p>
+            <p id="mensagemErro" class="erro"></p>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+</body>
+</html>
