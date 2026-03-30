@@ -1,79 +1,107 @@
-# 🌤️ Weather App - JS Vanilla
+# 🌤️ App de Clima - JS Vanilla
 
-Uma aplicação web simples e elegante para consulta de previsão do tempo em tempo real, utilizando a API pública Open-Meteo. O projeto foca em código limpo, tratamento de erros robusto e testes automatizados.
+### 📝 Visão Geral do Projeto
 
----
+O **App de Clima** é uma aplicação web leve e intuitiva que permite aos usuários consultar a previsão do tempo de qualquer cidade do mundo em tempo real. O projeto utiliza JavaScript puro (Vanilla JS) para consumir dados meteorológicos e geográficos, focando em uma experiência de usuário fluida e com feedback visual imediato.
 
-## 🚀 Funcionalidades
+------
 
-- Busca por Cidade: Encontre o clima de qualquer lugar do mundo através de geocodificação dinâmica.
+### ⚙️ Instruções de Instalação
 
-- Modo Noturno Automático: A interface altera o tema (Dark/Light) com base no status is_day retornado pela API
+Para configurar o projeto localmente e preparar o ambiente de testes, siga os passos abaixo:
 
-- Ícones Dinâmicos: Utiliza a biblioteca Weather Icons para ilustrar o estado do céu de acordo com o código meteorológico.
+1. **Clone o repositório:**
 
-- Tratamento de Erros: Mensagens amigáveis para cidades não encontradas, campos vazios ou falhas de conexão.
+   ```bash
+   git clone https://github.com/dashenio/projeto_clima.git
+   ```
 
-- Design Responsivo: Interface preparada para diferentes tamanhos de tela.
+2. **Navegue até a pasta do projeto:**
 
+   ```bash
+   cd projeto_clima
+   ```
 
-## 🛠️ Tecnologias Utilizadas
----
+3. **Instale as dependências (necessário para os testes):**
 
-- Frontend: HTML5, CSS3, JavaScript (ES6+).
+   ```bash
+   npm install
+   ```
 
-- APIs: [Open-Meteo](https://open-meteo.com/en/docs) para busca de coordenadas e dados meteorológicos.
-- Ícones: [Weather Icons](https://erikflowers.github.io/weather-icons/).
-- Testes: [Jest](https://jestjs.io/) & [JSDOM](https://github.com/jsdom/jsdom).
+------
 
-## 🧪 Testes Automatizados
-----------
+### 🚀 Guia de Uso
 
-O projeto utiliza o Jest para garantir a confiabilidade das funções principais, cobrindo desde o fluxo de sucesso até casos de borda extremos.
+Para rodar a aplicação:
 
-**Como rodar os testes:**
+1. Abra o arquivo `index.html` diretamente em seu navegador ou utilize a extensão *Live Server* do VS Code.
 
-**1. Certifique-se de ter o Node.js instalado.**
+2. No campo de busca, digite o nome de uma cidade (ex: "Rio de Janeiro") e clique em **Buscar** ou pressione **Enter**.
 
-```bash
-node -v
+3. Para executar a suíte de testes automatizados, utilize o comando:
+
+   ```bash
+   npm test
+   ```
+
+------
+
+### 📊 Exemplo de Resultado
+
+Ao realizar uma busca bem-sucedida, o app processa os dados e atualiza a interface:
+
+**Trecho do Objeto de Resposta (Mock):**
+
+JSON
+
+```json
+{
+  "name": "Rio",
+  "country": "Brasil",
+  "temperature": 30,
+  "weathercode": 0,
+  "is_day": 1
+}
 ```
 
-**2. Instale as dependências:**
+*O resultado no navegador exibirá o nome da cidade, temperatura arredondada, ícone de sol e fundo claro (modo dia).*
 
-```bash
-npm install
-```
+------
 
-**3. Execute os testes:**
+### ✨ Funcionalidades
 
-```bash
-npm test
-```
-**Cenários Testados:**
+- **Busca Dinâmica:** Integração entre geocodificação e previsão meteorológica.
+- **Alternância de Tema:** Mudança automática para *Dark Mode* caso seja noite na localização pesquisada.
+- **Ícones Contextuais:** Mapeamento de códigos da API para ícones específicos de clima (sol, chuva, névoa, etc.).
+- **Formatação Local:** Exibição da data e hora formatadas conforme o padrão brasileiro.
 
-- Fluxo Principal: Retorno de dados correto para nomes de cidades válidos.
+------
 
-- Validação: Bloqueio de buscas com entrada de texto vazia.
+### 🛡️ Tratamento de Erros
 
-- Erros de API: Tratamento de cidades inexistentes ou mudanças no formato do JSON.
+O sistema foi projetado para ser resiliente e guiar o usuário em caso de problemas:
 
-- Resiliência: Comportamento do app em caso de queda de rede ou limite de requisições excedido (Rate Limit).
+- **Cidades Inexistentes:** Exibe "Cidade não encontrada. Verifique a ortografia.".
+- **Falha de Conexão:** Alerta sobre erros de rede ou indisponibilidade da API.
+- **Rate Limit:** Trata o erro 429 quando o limite de requisições é atingido.
+- **Entrada Vazia:** Bloqueia a execução da busca se o campo estiver em branco.
 
-## 📂 Estrutura de Pastas
+------
 
----
+### 🌐 Informações da API
 
-```bash
-├── assets/
-│   ├── css/        # Estilização (style.css)
-│   └── js/         # Lógica da aplicação (api.js)
-├── tests/          # Testes unitários e de integração (api.test.js)
-├── index.html      # Estrutura principal da página
-└── package.json    # Configurações do ambiente Node e Jest
+A aplicação consome dados da **[Open-Meteo](https://open-meteo.com/)**, uma API de código aberto que não requer chave de acesso para uso padrão:
 
-```
+- **Geocoding API:** Utilizada para converter o nome da cidade em coordenadas (Latitude/Longitude).
+- **Weather Forecast API:** Utilizada para obter as condições climáticas atuais baseadas nas coordenadas.
 
-----
+------
+
+### 🔮 Melhorias Futuras
+
+- [ ] Implementar previsão para os próximos 7 dias.
+- [ ] Adicionar gráficos de variação de temperatura ao longo do dia.
+
+------
+
 <p align="center">Desenvolvido por <strong>Vivian</strong> como exemplo de integração de APIs e testes em JavaScript.</p>
-

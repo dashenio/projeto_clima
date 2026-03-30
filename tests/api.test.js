@@ -114,7 +114,7 @@ describe('Testes de Clima - Casos Extremos', () => {
     });
 
     // --- Limite de requisições excedido ---
-    test('Deve tratar erro de limite de requisições excedido (Rate Limit)', async () => {
+    test('1. Deve tratar erro de limite de requisições excedido (Rate Limit)', async () => {
         const mockGeo = { results: [{ latitude: 0, longitude: 0, name: 'Teste', country: 'BR' }] };
         
         fetch
@@ -130,7 +130,7 @@ describe('Testes de Clima - Casos Extremos', () => {
     });
 
     // --- Conexão de rede lenta/instável ---
-    test('Deve tratar conexão de rede instável ou lenta', async () => {
+    test('2. Deve tratar conexão de rede instável ou lenta', async () => {
         // Simula rejeição imediata (como um timeout ou falta de internet)
         fetch.mockRejectedValueOnce(new Error("Falha na conexão com o serviço de localização."));
 
@@ -142,7 +142,7 @@ describe('Testes de Clima - Casos Extremos', () => {
     });
 
     // --- Mudança inesperada no formato JSON ---
-    test('Deve tratar mudança inesperada no formato da resposta JSON', async () => {
+    test('3. Deve tratar mudança inesperada no formato da resposta JSON', async () => {
         // Simula resposta sem o campo 'results' esperado pelo seu código
         fetch.mockResolvedValueOnce({ 
             ok: true, 

@@ -89,7 +89,7 @@ function atualizarInterface(weatherData, geoData) {
  * Função principal que coordena a busca de clima.
  * Valida o input, consulta as APIs de Geocoding e Forecast, e trata exceções
  * de rede ou dados inexistentes.
- * * @async
+ * @async
  * @function buscarClima
  * @throws {Error} Lança erro se a cidade não for encontrada ou houver falha de conexão.
  * @returns {Promise<void>}
