@@ -1,3 +1,9 @@
+/**
+ * @file api.js
+ * @description Módulo responsável pela integração com a API Open-Meteo,
+ * geocodificação de cidades e atualização dinâmica da interface do usuário.
+ */
+
 // MAPEAMENTO DE ELEMENTOS
 const inputCidade = document.getElementById('inputCidade');
 const btnBuscar = document.getElementById('btnBuscar');
@@ -9,8 +15,11 @@ const elIcone = document.getElementById('iconeClima'); // Captura a tag <i>
 const valorTemperatura = document.getElementById('valorTemperatura');
 const mensagemErro = document.getElementById('mensagemErro');
 
-// MAPEAMENTO OPEN-METEO PARA WEATHER ICONS E DESCRIÇÕES
-// Estrutura: { [código]: { desc: "Descrição", icon: { day: "wi-day-...", night: "wi-night-..." } } }
+/**
+ * Mapeamento de códigos meteorológicos da Open-Meteo para classes do Weather Icons.
+ * @type {Object.<number, {desc: string, icon: {day: string, night: string}}>}
+ */
+
 const weatherMap = {
     0: { desc: "Céu limpo", icon: { day: "wi-day-sunny", night: "wi-night-clear" } },
     1: { desc: "Principalmente limpo", icon: { day: "wi-day-cloudy", night: "wi-night-alt-cloudy" } },
@@ -26,7 +35,17 @@ const weatherMap = {
     // Adicione mais mapeamentos conforme necessário usando a documentação do Open-Meteo
 };
 
-// FUNÇÃO PARA ATUALIZAR A INTERFACE
+
+/**
+ * Atualiza os elementos do DOM com os dados climáticos e geográficos recebidos.
+ * Realiza a formatação de data, alternância de modo noturno e troca de ícones.
+ * @param {Object} weatherData - Dados brutos retornados pela API de previsão.
+ * @param {Object} weatherData.current_weather - Objeto contendo temperatura, código e período.
+ * @param {Object} geoData - Dados brutos da API de geocodificação.
+ * @param {string} geoData.name - Nome da cidade.
+ * @param {string} geoData.country - Nome do país.
+ * @returns {void}
+ */
 function atualizarInterface(weatherData, geoData) {
     const { temperature, weathercode, is_day } = weatherData.current_weather;
     const { name, country } = geoData;
@@ -66,6 +85,15 @@ function atualizarInterface(weatherData, geoData) {
     containerResultado.classList.remove('oculto');
 }
 
+/**
+ * Função principal que coordena a busca de clima.
+ * Valida o input, consulta as APIs de Geocoding e Forecast, e trata exceções
+ * de rede ou dados inexistentes.
+ * * @async
+ * @function buscarClima
+ * @throws {Error} Lança erro se a cidade não for encontrada ou houver falha de conexão.
+ * @returns {Promise<void>}
+ */
 // FUNÇÃO PRINCIPAL
 async function buscarClima() {
     const cidadeInput = inputCidade.value.trim();
