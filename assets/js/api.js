@@ -109,5 +109,13 @@ async function buscarClima() {
 }
 
 // OUVINTES DE EVENTOS
-btnBuscar.addEventListener('click', buscarClima);
-inputCidade.addEventListener('keypress', (e) => { if (e.key === 'Enter') buscarClima(); });
+if (btnBuscar && inputCidade) {
+    btnBuscar.addEventListener('click', buscarClima);
+    inputCidade.addEventListener('keypress', (e) => { 
+        if (e.key === 'Enter') buscarClima(); 
+    });
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { buscarClima, weatherMap };
+}
