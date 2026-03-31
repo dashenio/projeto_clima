@@ -125,6 +125,31 @@ button#btnBuscar {
     transition: var(--transicao);
 }
 
+#descricaoHoje {
+    color: var(--texto-corpo);
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+body.dark-mode #descricaoHoje {
+    color: #e2e8f0; /* Um tom levemente mais claro que o padrão para ressaltar no Dark Mode */
+}
+
+#mensagemErro {
+    color: var(--erro);
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: rgba(239, 68, 68, 0.1); /* Fundo sutil para destacar o texto */
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+body.dark-mode #mensagemErro {
+    color: #fca5a5; /* Um vermelho mais claro/pastel para melhor contraste no fundo escuro */
+    background: rgba(239, 68, 68, 0.2);
+}
+
 /* --- Tela de Resultado (Com Scroll Interno) --- */
 .resultado-tela {
     display: flex;
