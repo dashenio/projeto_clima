@@ -32,7 +32,7 @@ const TRADUCAO_CLIMA = {
     3: { label: "Nublado", icon: "wi-cloudy", night: "wi-night-cloudy" },
     45: { label: "Nevoeiro", icon: "wi-day-fog", night: "wi-night-fog" },
     48: { label: "Nevoeiro com geada", icon: "wi-day-fog", night: "wi-night-fog" },
-    51: { label: "Drizzle leve", icon: "wi-day-sprinkle", night: "wi-night-sprinkle" },
+    51: { label: "Chuvisco leve", icon: "wi-day-sprinkle", night: "wi-night-sprinkle" },
     61: { label: "Chuva leve", icon: "wi-day-showers", night: "wi-night-showers" },
     63: { label: "Chuva moderada", icon: "wi-day-rain", night: "wi-night-rain" },
     65: { label: "Chuva forte", icon: "wi-rain", night: "wi-night-rain" },
