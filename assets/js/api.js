@@ -14,7 +14,6 @@ const elementos = {
     desc: document.getElementById('descricaoHoje'),
     icone: document.getElementById('iconePrincipal'),
     temp: document.getElementById('tempAtual'),
-    tempMax: document.getElementById('tempMaxDia'),
     erro: document.getElementById('mensagemErro'),
     lista: document.getElementById('listaPrevisao'),
 };
@@ -144,7 +143,6 @@ async function buscarDadosClima() {
         // Atualização da UI com textContent (Seguro)
         elementos.cidade.textContent = `${loc.name}, ${loc.country}`;
         elementos.temp.textContent = Math.round(climaData.current_weather.temperature);
-        elementos.tempMax.textContent = Math.round(climaData.daily.temperature_2m_max[0]);
         
         const info = TRADUCAO_CLIMA[climaData.current_weather.weathercode] || { label: "N/A", icon: "wi-na" };
         elementos.desc.textContent = info.label;

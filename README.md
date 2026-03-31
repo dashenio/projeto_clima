@@ -8,7 +8,7 @@ O **Clima Pro** é uma aplicação web moderna de previsão do tempo que combina
 
 Nesta seção, você pode conferir a interface do **Clima Pro** em funcionamento, destacando a transição suave entre a busca e o resultado, além do modo escuro automático.
 
-<p align="center"> <img src="https://ik.imagekit.io/dashen/weather.gif" alt="Demonstração do Clima Pro" width="350px"> </p>
+<p align="center"> <img src="https://ik.imagekit.io/dashen/weather.gif?updatedAt=1775000641379" alt="Demonstração do Clima Pro" width="350px"> </p>
 
 > **Nota:** A interface adapta suas cores dinamicamente. Se a cidade pesquisada estiver no período da noite, o **Modo Escuro** é ativado automaticamente para uma melhor experiência visual.
 
