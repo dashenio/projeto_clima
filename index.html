@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clima Pro | Dashboard</title>
+    <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self'; 
+    script-src 'self'; 
+    connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com; 
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; 
+    font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; 
+    img-src 'self' data: https://ik.imagekit.io;
+    ">
+    <title>Clima Pro</title>
+    <link rel="icon" type="image/svg" href="https://ik.imagekit.io/dashen/weather-icon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
@@ -43,9 +52,8 @@
             </article>
 
             <section class="secao-estendida">
-                <h3 class="subtitulo">O clima em 5 dias</h3>
-                <div id="listaPrevisao" class="lista-vertical">
-                    </div>
+                <h3 class="subtitulo">Os próximos dias...</h3>
+                <div id="listaPrevisao" class="lista-vertical"></div>
             </section>
 
             <footer class="rodape-acoes">
@@ -54,9 +62,37 @@
                 </button>
             </footer>
         </section>
+        
 
     </main>
+    <button id="btnInfo" class="btn-info-flutuante" title="Informações e Licenças">
+        ?
+    </button>
 
+    <aside id="painelLateral" class="painel-lateral fechado">
+    <div class="conteudo-lateral">
+        <button id="btnFecharLateral" class="btn-fechar" aria-label="Fechar">&times;</button>
+        
+        <section class="secao-info">
+            <h4>Clima Pro</h4>
+            <p>Desenvolvido por <strong>Vivian Rodrigues</strong>.</p>
+        </section>
+
+        <section class="secao-info">
+            <h4>Dados</h4>
+            <p>Previsões fornecidas por <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+            <p class="licenca-tag">Licença: CC BY 4.0</p>
+        </section>
+        <section class="secao-info">
+            <h4>Privacidade</h4>
+            <p>Este aplicativo não coleta, armazena ou compartilha seus dados pessoais.</p>
+            <p class="detalhe-privacidade">
+                As consultas de cidade são enviadas diretamente às APIs da 
+                <strong>Open-Meteo</strong> via conexão segura (HTTPS) apenas para gerar a previsão.
+            </p>
+        </section>
+    </div>
+    </aside>
     <script src="assets/js/api.js"></script>
 </body>
 </html>

@@ -1,107 +1,127 @@
-# 🌤️ App de Clima - JS Vanilla
+# 🌤️ Clima Pro
 
-### 📝 Visão Geral do Projeto
-
-O **App de Clima** é uma aplicação web leve e intuitiva que permite aos usuários consultar a previsão do tempo de qualquer cidade do mundo em tempo real. O projeto utiliza JavaScript puro (Vanilla JS) para consumir dados meteorológicos e geográficos, focando em uma experiência de usuário fluida e com feedback visual imediato.
+O **Clima Pro** é uma aplicação web moderna de previsão do tempo que combina uma interface oceânica intuitiva com dados precisos em tempo real. O projeto utiliza JavaScript puro (Vanilla JS) para integrar geolocalização e previsões meteorológicas, oferecendo uma experiência dinâmica com troca automática de temas baseada no horário local da cidade pesquisada.
 
 ------
 
-### ⚙️ Instruções de Instalação
+## 📱 Visualização
 
-Para configurar o projeto localmente e preparar o ambiente de testes, siga os passos abaixo:
+Nesta seção, você pode conferir a interface do **Clima Pro** em funcionamento, destacando a transição suave entre a busca e o resultado, além do modo escuro automático.
 
-1. **Clone o repositório:**
+<p align="center"> <img src="https://ik.imagekit.io/dashen/weather.gif" alt="Demonstração do Clima Pro" width="350px"> </p>
 
-   ```bash
+> **Nota:** A interface adapta suas cores dinamicamente. Se a cidade pesquisada estiver no período da noite, o **Modo Escuro** é ativado automaticamente para uma melhor experiência visual.
+
+------
+
+## ✨ Funcionalidades Principais
+
+- **Busca Global:** Encontre o clima de qualquer cidade do mundo através da integração com a API de Geocodificação.
+- **Modo Escuro Inteligente:** A interface altera automaticamente as cores (Dark/Light mode) baseando-se no estado `is_day` retornado pela API para a localização consultada.
+- **Previsão Estendida:** Exibição detalhada para os próximos **5 dias**, incluindo temperaturas máxima/mínima e ícones contextuais.
+- **Feedback Visual:** Estados de carregamento (*skeleton/spinner*) e tratamento de erros amigável para cidades não encontradas ou falhas de conexão.
+- **Design Responsivo:** Layout otimizado para dispositivos móveis e desktops, garantindo legibilidade em qualquer tela.
+
+------
+
+## 🚀 Tecnologias Utilizadas
+
+O projeto foi construído focando em performance e simplicidade, sem a necessidade de frameworks pesados:
+
+- **HTML5:** Estrutura semântica para acessibilidade.
+- **CSS3 (Variáveis & Grid/Flexbox):** Estilização avançada com sistema de temas dinâmicos.
+- **JavaScript (ES6+):** Lógica de consumo de API assíncrona (`fetch`, `async/await`).
+- **Weather Icons:** Biblioteca de ícones específicos para condições climáticas.
+- **Open-Meteo API:** Provedor de dados meteorológicos de alta precisão (Open Source).
+
+------
+
+## 📦 Instalação e Uso
+
+Para rodar o projeto localmente, siga os passos abaixo:
+
+1. **Clone o repositório**
+
+   ```
    git clone https://github.com/dashenio/projeto_clima.git
    ```
+   
+2. **Acesse a pasta do projeto**
 
-2. **Navegue até a pasta do projeto:**
-
-   ```bash
+   ```
    cd projeto_clima
    ```
+   
+3. **Instale as dependências (para ambiente de testes)**
 
-3. **Instale as dependências (necessário para os testes):**
-
-   ```bash
+   ```
    npm install
    ```
+   
+4. **Execução**
+
+   - Abra o arquivo `index.html` no seu navegador.
+   - *Dica:* Utilize a extensão **Live Server** no VS Code para uma melhor experiência de desenvolvimento.
 
 ------
 
-### 🚀 Guia de Uso
+## 🧪 Testes
 
-Para rodar a aplicação:
+O projeto conta com uma suíte de testes para garantir a integridade das funções de busca e renderização. Para executar:
 
-1. Abra o arquivo `index.html` diretamente em seu navegador ou utilize a extensão *Live Server* do VS Code.
+```
+npm test
+```
+### Cobertura dos Testes
 
-2. No campo de busca, digite o nome de uma cidade (ex: "Rio de Janeiro") e clique em **Buscar** ou pressione **Enter**.
+A suíte de testes atual valida:
 
-3. Para executar a suíte de testes automatizados, utilize o comando:
-
-   ```bash
-   npm test
-   ```
+- **Renderização de Interface:** Verifica se os dados da API são injetados corretamente nos elementos HTML (nome da cidade, temperatura, ícones).
+- **Lógica de Negócio:** Valida o processamento das coordenadas geográficas e a tradução dos códigos de clima.
+- **Tratamento de Erros:** Garante que mensagens amigáveis sejam exibidas para cidades inexistentes ou falhas de conexão.
+- **Interação de UI:** Testa o funcionamento do Modo Escuro automático e a abertura/fechamento do painel lateral de informações.
+- **Segurança:** Confirma que a manipulação do DOM ocorre de forma segura, prevenindo injeções de script.
 
 ------
 
-### 📊 Exemplo de Resultado
+## 🌐 Consumo de Dados (API)
 
-Ao realizar uma busca bem-sucedida, o app processa os dados e atualiza a interface:
+A aplicação realiza um fluxo de duas chamadas principais:
 
-**Trecho do Objeto de Resposta (Mock):**
+1. **Geocoding API:** Converte o texto digitado (ex: "Londres") em coordenadas geográficas.
+2. **Forecast API:** Utiliza a latitude e longitude para buscar o clima atual e a previsão diária.
+
+**Exemplo de Resposta Processada:**
 
 JSON
 
-```json
+```
 {
-  "name": "Rio",
-  "country": "Brasil",
-  "temperature": 30,
-  "weathercode": 0,
-  "is_day": 1
+  "city": "São Paulo, Brazil",
+  "current": {
+    "temp": 24,
+    "condition": "Céu limpo",
+    "is_day": 1
+  }
 }
 ```
 
-*O resultado no navegador exibirá o nome da cidade, temperatura arredondada, ícone de sol e fundo claro (modo dia).*
+------
+
+## 🛡️ Tratamento de Erros
+
+- **Busca Vazia:** O sistema impede a requisição se o campo estiver em branco.
+- **Local não encontrado:** Exibe mensagem clara: *"Cidade não encontrada. Verifique a ortografia."*
+- **Resiliência de Rede:** Feedback visual caso ocorra erro de conexão com os servidores da Open-Meteo.
 
 ------
 
-### ✨ Funcionalidades
+## 🔮 Roadmap / Melhorias Futuras
 
-- **Busca Dinâmica:** Integração entre geocodificação e previsão meteorológica.
-- **Alternância de Tema:** Mudança automática para *Dark Mode* caso seja noite na localização pesquisada.
-- **Ícones Contextuais:** Mapeamento de códigos da API para ícones específicos de clima (sol, chuva, névoa, etc.).
-- **Formatação Local:** Exibição da data e hora formatadas conforme o padrão brasileiro.
-
-------
-
-### 🛡️ Tratamento de Erros
-
-O sistema foi projetado para ser resiliente e guiar o usuário em caso de problemas:
-
-- **Cidades Inexistentes:** Exibe "Cidade não encontrada. Verifique a ortografia.".
-- **Falha de Conexão:** Alerta sobre erros de rede ou indisponibilidade da API.
-- **Rate Limit:** Trata o erro 429 quando o limite de requisições é atingido.
-- **Entrada Vazia:** Bloqueia a execução da busca se o campo estiver em branco.
+- [ ] Adicionar suporte a gráficos de variação de temperatura (ex: Chart.js).
+- [ ] Implementar busca por voz.
+- [ ] Salvar as "Cidades Favoritas" no LocalStorage do navegador.
 
 ------
 
-### 🌐 Informações da API
-
-A aplicação consome dados da **[Open-Meteo](https://open-meteo.com/)**, uma API de código aberto que não requer chave de acesso para uso padrão:
-
-- **Geocoding API:** Utilizada para converter o nome da cidade em coordenadas (Latitude/Longitude).
-- **Weather Forecast API:** Utilizada para obter as condições climáticas atuais baseadas nas coordenadas.
-
-------
-
-### 🔮 Melhorias Futuras
-
-- [ ] Implementar previsão para os próximos 7 dias.
-- [ ] Adicionar gráficos de variação de temperatura ao longo do dia.
-
-------
-
-<p align="center">Desenvolvido por <strong>Vivian</strong> como exemplo de integração de APIs e testes em JavaScript.</p>
+<p align="center"> Desenvolvido com 💙 por <strong>Vivian</strong> como exemplo de integração de APIs e testes em JavaScript.</p>

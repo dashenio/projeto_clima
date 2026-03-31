@@ -219,14 +219,123 @@ h3 {
     font-variant-numeric: tabular-nums;
 }
 
-.max, .min { display: flex; align-items: center; font-weight: 700; font-size: 0.85rem; }
-.max { color: var(--erro); }
-.min { color: var(--primaria); }
+.max, .min {
+    display: grid;
+    grid-template-columns: 15px 35px; 
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    column-gap: 4px;
+    color: var(--texto-titulo) !important;
+}
 
-/* Símbolos inseridos via CSS para evitar duplicação no JS */
-.max::before { content: "▲"; margin-right: 4px; font-size: 0.65rem; width: 12px; text-align: center; }
-.min::before { content: "▼"; margin-right: 4px; font-size: 0.65rem; width: 12px; text-align: center; }
+.max:before { content: "▲"; color: var(--erro); }
+.min:before { content: "▼"; color: var(--primaria); }
 
+/* Ajuste nos pseudo-elementos para não brigarem com o Grid */
+.max::before, .min::before {
+    margin-right: 0;
+    width: auto; /* Deixa o grid controlar a largura */
+    text-align: center;
+}
+
+/* Painel Lateral */
+.painel-lateral {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100%;
+    background: var(--cartao);
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    z-index: 9999;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 2rem;
+}
+
+.painel-lateral.fechado {
+    transform: translateX(100%);
+}
+
+.btn-info-flutuante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primaria);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 9999;
+    
+    /* Ajustes para o caractere "?" */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem; /* Aumenta o tamanho do ? */
+    font-weight: 900;   /* Deixa o ? bem visível */
+    font-family: 'Inter', sans-serif; /* Usa a fonte do seu projeto */
+    transition: var(--transicao);
+}
+
+.btn-info-flutuante:hover {
+    transform: scale(1.1);
+    background: var(--texto-titulo); /* Muda a cor ao passar o mouse */
+}
+
+.btn-fechar {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--texto-corpo);
+    cursor: pointer;
+}
+
+.painel-lateral {
+    /* Mantém as configurações de posição anteriores */
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+.secao-info {
+    margin-bottom: 2rem;
+}
+
+.secao-info h4 {
+    color: var(--primaria);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--fundo);
+    padding-bottom: 4px;
+}
+
+.secao-info p {
+    font-size: 0.85rem;
+    color: var(--texto-corpo);
+}
+
+.licenca-tag {
+    font-weight: 700;
+    font-size: 0.7rem !important;
+    margin-top: 4px;
+}
+
+.detalhe-privacidade {
+    text-align: justify;
+
+
+
+  
+  
+}
 /* --- Rodapé --- */
 .rodape-acoes {
     padding-top: 10px;

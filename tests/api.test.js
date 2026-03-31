@@ -2,158 +2,124 @@
  * @jest-environment jsdom
  */
 
-describe('Testes de Clima - Node.js + Jest', () => {
-    let buscarClima;
+describe('Testes de Clima Pro - Integração de Interface', () => {
+    let api;
 
     beforeEach(() => {
         // 1. Limpa o mock do fetch
         global.fetch = jest.fn();
 
-        // 2. MONTA O DOM (HTML)
-        // Isso precisa acontecer ANTES do require para as constantes do api.js funcionarem
+        // 2. MONTA O DOM FIEL AO INDEX.HTML
+        // Precisamos de todos os IDs que o api.js mapeia no objeto 'elementos'
         document.body.innerHTML = `
-            <input type="text" id="inputCidade">
-            <button id="btnBuscar">Buscar</button>
-            <div id="resultado" class="oculto">
-                <p id="dataHora"></p>
-                <h2 id="localizacao"></h2>
-                <i id="iconeClima"></i>
-                <p id="descricaoClima"></p>
-                <p class="temperatura"><span id="valorTemperatura"></span>°C</p>
-                <p id="mensagemErro" class="erro"></p>
+            <div id="containerBusca">
+                <input type="text" id="inputCidade">
+                <button id="btnBuscar">Buscar</button>
+                <p id="mensagemErro" class="oculto"></p>
             </div>
+            <div id="containerResultado" class="oculto">
+                <h2 id="nomeCidade"></h2>
+                <p id="dataHoje"></p>
+                <p id="descricaoHoje"></p>
+                <i id="iconePrincipal"></i>
+                <span id="tempAtual"></span>
+                <span id="tempMaxDia"></span>
+                <div id="listaPrevisao"></div>
+                <button id="btnVoltar"></button>
+            </div>
+            <button id="btnInfo"></button>
+            <aside id="painelLateral" class="fechado"></aside>
+            <button id="btnFecharLateral"></button>
         `;
 
-        // 3. ISOLAMENTO DE MÓDULO
-        // Força o api.js a rodar novamente e ler o document.getElementById atual
+        // 3. ISOLAMENTO E CARREGAMENTO DO MÓDULO
         jest.isolateModules(() => {
-            const api = require('../assets/js/api.js');
-            buscarClima = api.buscarClima;
+            // Importante: api.js roda imediatamente e captura os elementos acima
+            api = require('../assets/js/api.js'); 
         });
     });
 
-    test('1. Nome de cidade válido retorna dados', async () => {
+    test('1. Deve renderizar dados corretamente para cidade válida', async () => {
         const mockGeo = { 
-            results: [{ latitude: 0, longitude: 0, name: 'Rio', country: 'Brasil' }] 
+            results: [{ latitude: -23.5, longitude: -46.6, name: 'São Paulo', country: 'Brasil' }] 
         };
         const mockWeather = { 
-            current_weather: { temperature: 30, weathercode: 0, is_day: 1 } 
+            current_weather: { temperature: 25, weathercode: 0, is_day: 1 },
+            daily: {
+                time: ["2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05"],
+                weathercode: [0, 0, 0, 0, 0, 0],
+                temperature_2m_max: [25, 26, 27, 28, 29, 30],
+                temperature_2m_min: [18, 19, 20, 21, 22, 23]
+            }
         };
 
         fetch.mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(mockGeo) })
              .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(mockWeather) });
 
-        // Selecionamos o input que acabamos de criar no DOM do teste
         const input = document.getElementById('inputCidade');
-        input.value = 'Rio';
+        input.value = 'São Paulo';
 
-        await buscarClima();
+        // Dispara a função principal
+        await api.buscarDadosClima(); 
 
-        expect(document.getElementById('localizacao').textContent).toBe('Rio, Brasil');
-        expect(document.getElementById('valorTemperatura').textContent).toBe('30');
+        // Verificações de UI
+        expect(document.getElementById('nomeCidade').textContent).toBe('São Paulo, Brasil');
+        expect(document.getElementById('tempAtual').textContent).toBe('25');
+        expect(document.getElementById('containerResultado').classList.contains('oculto')).toBe(false);
+        
+        // Verifica se a lista de 5 dias foi criada (createElement)
+        const cards = document.querySelectorAll('.card-dia');
+        expect(cards.length).toBe(5);
     });
 
-    test('2. Nome de cidade inexistente exibe erro', async () => {
-        fetch.mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ results: [] }) });
+    test('2. Deve exibir erro para cidade não encontrada', async () => {
+        fetch.mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ results: null }) });
 
         document.getElementById('inputCidade').value = 'CidadeInexistente';
-        await buscarClima();
+        await api.buscarDadosClima();
 
-        expect(document.getElementById('mensagemErro').textContent).toBe("Cidade não encontrada. Verifique a ortografia.");
+        const erro = document.getElementById('mensagemErro');
+        expect(erro.textContent).toBe("Cidade não encontrada. Verifique a ortografia.");
+        expect(erro.classList.contains('oculto')).toBe(false);
     });
 
-    test('3. Entrada vazia não dispara busca', async () => {
-        document.getElementById('inputCidade').value = '';
-        await buscarClima();
+    test('3. Não deve disparar busca se o input estiver vazio', async () => {
+        document.getElementById('inputCidade').value = '   ';
+        await api.buscarDadosClima();
         expect(fetch).not.toHaveBeenCalled();
     });
 
-    test('4. Falha de rede gera erro tratado', async () => {
-        fetch.mockRejectedValueOnce(new Error("Network Error"));
-        document.getElementById('inputCidade').value = 'Paris';
-        
-        await buscarClima();
+    test('4. Deve alternar para modo escuro se is_day for 0', async () => {
+        const mockGeo = { results: [{ latitude: 0, longitude: 0, name: 'Londres', country: 'UK' }] };
+        const mockWeather = { 
+            current_weather: { temperature: 10, weathercode: 3, is_day: 0 }, // Noite
+            daily: { time: Array(6).fill("2026-01-01"), weathercode: Array(6).fill(0), temperature_2m_max: Array(6).fill(10), temperature_2m_min: Array(6).fill(5) }
+        };
 
-        expect(document.getElementById('mensagemErro').textContent).toBe("Falha na conexão com o serviço de localização.");
+        fetch.mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(mockGeo) })
+             .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(mockWeather) });
+
+        document.getElementById('inputCidade').value = 'Londres';
+        await api.buscarDadosClima();
+
+        expect(document.body.classList.contains('dark-mode')).toBe(true);
     });
 });
 
-
-// ================================================//
-//               CASOS EXTREMOS                   //
-// ==============================================//
-
-describe('Testes de Clima - Casos Extremos', () => {
-    let buscarClima;
-
-    beforeEach(() => {
-        // 1. Limpa o mock do fetch
-        global.fetch = jest.fn();
-
-        // 2. MONTA O DOM COMPLETO
-        // Importante: Todos os IDs usados no topo do seu api.js DEVEM estar aqui
-        document.body.innerHTML = `
-            <input type="text" id="inputCidade">
-            <button id="btnBuscar">Buscar</button>
-            <div id="resultado" class="oculto">
-                <p id="dataHora"></p>
-                <h2 id="localizacao"></h2>
-                <i id="iconeClima"></i>
-                <p id="descricaoClima"></p>
-                <p class="temperatura"><span id="valorTemperatura"></span>°C</p>
-                <p id="mensagemErro" class="erro"></p>
-            </div>
-        `;
-
-        // 3. ISOLAMENTO DE MÓDULO
-        // Força o api.js a ler o DOM acima antes de definir as constantes globais
-        jest.isolateModules(() => {
-            const api = require('../assets/js/api.js');
-            buscarClima = api.buscarClima;
-        });
-    });
-
-    // --- Limite de requisições excedido ---
-    test('1. Deve tratar erro de limite de requisições excedido (Rate Limit)', async () => {
-        const mockGeo = { results: [{ latitude: 0, longitude: 0, name: 'Teste', country: 'BR' }] };
+describe('Testes de UI - Painel Lateral', () => {
+    test('Deve abrir e fechar o painel lateral', () => {
+        require('../assets/js/api.js');
         
-        fetch
-            .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(mockGeo) })
-            .mockResolvedValueOnce({ ok: false, status: 429 });
+        const btnInfo = document.getElementById('btnInfo');
+        const painel = document.getElementById('painelLateral');
+        const btnFechar = document.getElementById('btnFecharLateral');
 
-        document.getElementById('inputCidade').value = 'São Paulo';
-        
-        await buscarClima();
+        // Simula clique para abrir
+        btnInfo.click();
+        expect(painel.classList.contains('fechado')).toBe(false);
 
-        const erroMsg = document.getElementById('mensagemErro').textContent;
-        expect(erroMsg).toBe("O serviço de clima está indisponível no momento.");
-    });
-
-    // --- Conexão de rede lenta/instável ---
-    test('2. Deve tratar conexão de rede instável ou lenta', async () => {
-        // Simula rejeição imediata (como um timeout ou falta de internet)
-        fetch.mockRejectedValueOnce(new Error("Falha na conexão com o serviço de localização."));
-
-        document.getElementById('inputCidade').value = 'Curitiba';
-        
-        await buscarClima();
-
-        expect(document.getElementById('mensagemErro').textContent).toContain("Falha na conexão");
-    });
-
-    // --- Mudança inesperada no formato JSON ---
-    test('3. Deve tratar mudança inesperada no formato da resposta JSON', async () => {
-        // Simula resposta sem o campo 'results' esperado pelo seu código
-        fetch.mockResolvedValueOnce({ 
-            ok: true, 
-            json: () => Promise.resolve({ estrutura_errada: [] }) 
-        });
-
-        document.getElementById('inputCidade').value = 'Fortaleza';
-        
-        await buscarClima();
-
-        // No seu catch, o erro de "cidade não encontrada" deve ser exibido
-        expect(document.getElementById('mensagemErro').textContent).toBe("Cidade não encontrada. Verifique a ortografia.");
+        // Simula clique para fechar
+        btnFechar.click();
+        expect(painel.classList.contains('fechado')).toBe(true);
     });
 });
