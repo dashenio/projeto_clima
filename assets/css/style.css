@@ -1,24 +1,46 @@
-/* Configurações Globais e Paleta de Cores Claras */
+/**
+ * @file style.css
+ * @description Estilização completa: Paleta Oceânica, Modo Escuro, 
+ * correção de alinhamento de temperaturas e escala responsiva.
+ */
+
 :root {
-    /* Paleta de Azuis Claros */
-    --blue-50: #f0f9ff;   /* Fundo extra leve */
-    --blue-100: #e0f2fe;  /* Azul céu muito claro */
-    --blue-300: #7dd3fc;  /* Foco e bordas */
-    --blue-500: #0ea5e9;  /* Cor principal (Botão) */
-    --blue-600: #0284c7;  /* Hover do botão */
-    --blue-900: #0c4a6e;  /* Cor do texto (contraste) */
+    /* --- Paleta Light (Opção 2) --- */
+    --fundo: #f0f8fa;
+    --gradiente-fundo: linear-gradient(180deg, #bde6f1 0%, #f0f8fa 100%);
+    --cartao: #ffffff;
+    --destaque-suave: #e0f2fe;
+    --primaria: #0096c7;
+    --texto-titulo: #1e293b;
+    --texto-corpo: #64748b;
+    --erro: #ef4444;
+    --sombra: 0 10px 25px -5px rgba(0, 150, 199, 0.1);
     
-    /* Gradiente Claro */
-    --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    
-    /* Estilos de Interface */
-    --white: #ffffff;
-    --error-red: #ef4444;
-    --glass-bg: rgba(255, 255, 255, 0.5);
-    --border-radius: 16px;
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Configurações de Layout */
+    --raio-borda: 25px;
+    --transicao: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* --- Configurações Dark Mode --- */
+body.dark-mode {
+    /* 1ª Camada: Fundo da página (mais escuro de todos) */
+    --fundo: #020617; 
+    --gradiente-fundo: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+    
+    /* 2ª Camada: Corpo do App (tom intermediário para descolar do fundo) */
+    --cartao: #1e293b; 
+    
+    /* 3ª Camada: Cartões Internos e Destaques (tom mais claro para leitura) */
+    --destaque-suave: #334155; 
+    
+    /* Cores de Ação e Texto */
+    --primaria: #38bdf8; 
+    --texto-titulo: #f8fafc; 
+    --texto-corpo: #cbd5e1; 
+    --sombra: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Reset e Base --- */
 * {
     margin: 0;
     padding: 0;
@@ -26,193 +48,257 @@
 }
 
 body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Inter', sans-serif;
+    background: var(--gradiente-fundo);
     min-height: 100vh;
-    width: 100%; /* Garante que o body use toda a largura disponível */
     display: flex;
     justify-content: center;
     align-items: center;
-    background: var(--bg-gradient);
-    color: var(--blue-900);
+    padding: 15px;
+    transition: background 0.5s ease;
+    overflow: hidden; /* Evita rolagem da página externa */
 }
 
-/* Variáveis para facilitar a manutenção */
-body.dark-mode {
-    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    --text-primary: #f8fafc; /* Branco acinzentado para leitura confortável */
-    --text-secondary: #cbd5e1; /* Cinza claro para detalhes */
-    --container-bg: rgba(30, 41, 59, 0.7);
-    --border-color: rgba(255, 255, 255, 0.1);
-}
 
-/* Aplicação das cores no Dark Mode */
-body.dark-mode {
-    background: var(--bg-gradient);
-    color: var(--text-primary);
-}
 
-body.dark-mode .container {
-    background: var(--container-bg);
-    border: 1px solid var(--border-color);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-/* Garante que títulos e textos importantes fiquem claros */
-body.dark-mode h1, 
-body.dark-mode #localizacao, 
-body.dark-mode .temperatura,
-body.dark-mode #descricaoClima {
-    color: #ffffff;
-}
-
-body.dark-mode .data-hora {
-    color: var(--text-secondary);
-}
-
-/* Ajuste no Input para não sumir no fundo escuro */
-body.dark-mode input {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white;
-}
-
-body.dark-mode input::placeholder {
-    color: #94a3b8;
-}
-
-/* Ícone do Clima no Dark Mode */
-body.dark-mode #iconeClima {
-    color: #e9d5ff; /* Um lilás bem claro para o corpo do ícone */
-    text-shadow: 0 0 25px rgba(168, 85, 247, 0.6), /* Brilho principal lilás */
-                 0 0 10px rgba(168, 85, 247, 0.4); /* Brilho secundário para suavizar */
-}
-
-.container {
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 3rem; /* Aumentado para equilibrar com a nova largura */
-    border-radius: var(--border-radius);
-    width: 90%;
-    max-width: 600px; /* LARGURA AUMENTADA AQUI (era 400px) */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-}
-
-h1 {
-    margin-bottom: 2rem;
-    font-weight: 600;
-    font-size: 2rem; /* Aumentado levemente para acompanhar o container */
-    color: var(--blue-900);
-}
-
-/* Área de Busca */
-.busca {
+/* --- Container Principal --- */
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--cartao);
+    border-radius: var(--raio-borda);
+    padding: 1.2rem;
+    box-shadow: var(--sombra);
+    max-height: 96vh; /* Ocupa a altura da tela sem vazar */
     display: flex;
-    gap: 15px;
-    margin-bottom: 2.5rem;
+    flex-direction: column;
+    transition: var(--transicao);
+}
+
+/* --- Tela de Busca (UI Corrigida) --- */
+.busca-tela {
+    text-align: center;
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.titulo-app {
+    color: var(--primaria);
+    font-weight: 800;
+    font-size: 1.6rem;
+}
+
+.campo-busca {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 input[type="text"] {
-    flex: 1;
-    padding: 14px 20px;
-    border-radius: var(--border-radius);
-    border: 2px solid transparent;
-    background: var(--white);
-    color: var(--blue-900);
-    outline: none;
-    transition: var(--transition);
+    padding: 16px;
+    border-radius: 15px;
+    border: 2px solid var(--fundo);
+    background: var(--fundo);
+    color: var(--texto-titulo);
     font-size: 1.1rem;
+    outline: none;
+    font-family: inherit;
 }
 
 input[type="text"]::placeholder {
-    color: #94a3b8;
+    font-size: 1.1rem;
+    color: var(--texto-corpo);
+    opacity: 0.7;
 }
 
-/* EFEITO DE FOCO NA CAIXA DE TEXTO */
-input[type="text"]:focus {
-    border-color: var(--blue-300);
-    box-shadow: 0 0 15px rgba(125, 211, 252, 0.5);
-}
-
-button {
-    padding: 14px 28px;
-    border-radius: var(--border-radius);
+button#btnBuscar {
+    padding: 16px;
+    border-radius: 15px;
     border: none;
-    background-color: var(--blue-500);
-    color: var(--white);
-    font-weight: 600;
+    background: var(--primaria);
+    color: white;
+    font-weight: 700;
     font-size: 1.1rem;
     cursor: pointer;
-    transition: var(--transition);
-    box-shadow: 0 4px 6px rgba(14, 165, 233, 0.2);
+    transition: var(--transicao);
 }
 
-button:hover {
-    background-color: var(--blue-600);
-    transform: translateY(-2px);
+/* --- Tela de Resultado (Com Scroll Interno) --- */
+.resultado-tela {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+    padding-right: 4px;
+    flex: 1;
 }
 
-/* EFEITO DE CLIQUE NO BOTÃO */
-button:active {
-    transform: scale(0.95);
-    background-color: #0369a1;
+.resultado-tela::-webkit-scrollbar { width: 4px; }
+.resultado-tela::-webkit-scrollbar-thumb { background: var(--primaria); border-radius: 10px; }
+
+.titulo-resultado {
+    font-size: 1.1rem;
+    color: var(--primaria);
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
-/* Resultados e Estados */
-.resultado {
-    margin-top: 1.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
-    animation: fadeIn 0.6s ease-out;
+/* --- Card Principal --- */
+.card-principal {
+    background: var(--destaque-suave);
+    border-radius: 20px;
+    padding: 1.2rem;
+    text-align: center;
+    flex-shrink: 0;
 }
 
-.data-hora {
-    font-size: 0.9rem;
-    text-transform: capitalize;
-    margin-bottom: 0.5rem;
+.clima-agora {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--primaria);
+}
+
+#iconePrincipal { font-size: 3rem; color: var(--primaria); margin-bottom: 0.5rem; }
+.valor-principal { font-size: 3rem; font-weight: 900; color: var(--texto-titulo); }
+.valor-secundario { font-size: 1.8rem; color: var(--texto-corpo); }
+.divisor-barra { font-size: 2rem; color: var(--texto-corpo); opacity: 0.3; margin: 0 5px; }
+
+#nomeCidade { font-size: 1.4rem; color: var(--texto-titulo); font-weight: 800; }
+.texto-data { font-size: 0.85rem; color: var(--texto-corpo); text-transform: capitalize; }
+
+/* --- Lista de Previsão --- */
+.lista-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-dia {
+    background: var(--fundo);
+    padding: 12px;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: 100px 1fr 65px; /* Alinhamento fixo das colunas */
+    align-items: center;
+    min-height: 80px;
+}
+
+.dia-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nome-dia { font-weight: 700; font-size: 0.9rem; color: var(--texto-titulo); text-transform: capitalize; }
+.data-dia { font-size: 0.75rem; color: var(--texto-corpo); }
+
+.dia-clima { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center; 
+}
+.dia-clima i { font-size: 1.3rem; color: var(--primaria); margin-bottom: 2px; }
+.dia-desc { font-size: 0.7rem; color: var(--texto-corpo); line-height: 1.1; margin-top: 0.30rem; }
+
+/* --- Temperaturas e Símbolos --- */
+.dia-temps {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-variant-numeric: tabular-nums;
+}
+
+.max, .min { display: flex; align-items: center; font-weight: 700; font-size: 0.85rem; }
+.max { color: var(--erro); }
+.min { color: var(--primaria); }
+
+/* Símbolos inseridos via CSS para evitar duplicação no JS */
+.max::before { content: "▲"; margin-right: 4px; font-size: 0.65rem; width: 12px; text-align: center; }
+.min::before { content: "▼"; margin-right: 4px; font-size: 0.65rem; width: 12px; text-align: center; }
+
+/* --- Rodapé --- */
+.rodape-acoes {
+    padding-top: 10px;
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-home {
+    background: var(--primaria);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#btnBuscar.carregando {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
     opacity: 0.8;
 }
 
-#iconeClima {
-    font-size: 5rem;
-    margin: 20px 0;
-    display: block;
+#btnBuscar.carregando::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-top: -10px;
+    margin-left: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spinner 0.8s linear infinite;
 }
 
-.descricao {
-    font-size: 1.2rem;
-    text-transform: capitalize;
-    font-weight: 500;
+/* Animação de pulsação para elementos de interface */
+.skeleton-loading {
+    animation: pulse 1.5s infinite ease-in-out;
+    background: linear-gradient(
+        90deg, 
+        var(--fundo) 25%, 
+        var(--destaque-suave) 50%, 
+        var(--fundo) 75%
+    );
+    background-size: 200% 100%;
 }
 
-.temperatura {
-    font-size: 4rem; /* Temperatura mais imponente */
-    font-weight: 800;
-    margin: 15px 0;
-    color: var(--blue-900);
+@keyframes spinner {
+    to { transform: rotate(360deg); }
 }
 
-.erro {
-    color: var(--error-red);
-    font-size: 1rem;
-    font-weight: 500;
-    margin-top: 15px;
+@keyframes pulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
-/* Classes utilitárias do JS */
-.oculto {
-    display: none;
+.oculto { display: none !important; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fadeIn {
-    from { 
-        opacity: 0; 
-        transform: translateY(20px); 
-    }
-    to { 
-        opacity: 1; 
-        transform: translateY(0); 
-    }
+/* Ajustes para telas pequenas */
+@media (max-height: 700px) {
+    .app-container { padding: 1rem; }
+    .valor-principal { font-size: 2.5rem; }
+    #iconePrincipal { font-size: 3rem; }
+    .card-dia { min-height: 70px; padding: 8px 12px; }
 }

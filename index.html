@@ -3,27 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App de Clima</title>
+    <title>Clima Pro | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>Previsão do Tempo</h1>
+    <main class="app-container">
         
-        <div class="busca">
-            <input type="text" id="inputCidade" placeholder="Digite a cidade...">
-            <button id="btnBuscar">Buscar</button>
-        </div>
+        <section id="containerBusca" class="busca-tela">
+            <h1 class="titulo-app">Previsão do Tempo</h1>
+            <div class="campo-busca">
+                <input type="text" id="inputCidade" placeholder="Ex: São Paulo, Brasil" aria-label="Cidade">
+                <button id="btnBuscar">Buscar</button>
+            </div>
+            <p id="mensagemErro" class="erro oculto"></p>
+        </section>
 
-        <div id="resultado" class="resultado oculto">
-            <p id="dataHora" class="data-hora"></p> <h2 id="localizacao"></h2>
-            <div class="clima-info">
-            <i id="iconeClima" class="wi"></i> <p id="descricaoClima" class="descricao"></p> </div>
-            <p class="temperatura"><span id="valorTemperatura"></span>°C</p>
-            <p id="mensagemErro" class="erro"></p>       
-        </div>
+        <section id="containerResultado" class="resultado-tela oculto">
+            <header class="cabecalho-resultado">
+                <h1 class="titulo-resultado">Previsão do Tempo</h1>
+            </header>
+
+            <article class="card-principal">
+                <div class="clima-agora">
+                    <i id="iconePrincipal" class="wi"></i>
+                    <div class="temperaturas-foco">
+                        <span id="tempAtual" class="valor-principal"></span><span class="unidade">°</span>
+                        <span class="divisor-barra">/</span>
+                        <span id="tempMaxDia" class="valor-secundario"></span><span class="unidade-sm">°</span>
+                    </div>
+                </div>
+                <div class="info-local">
+                    <h2 id="nomeCidade"></h2>
+                    <p id="descricaoHoje" class="texto-clima"></p>
+                    <p id="dataHoje" class="texto-data"></p>
+                </div>
+            </article>
+
+            <section class="secao-estendida">
+                <h3 class="subtitulo">O clima em 5 dias</h3>
+                <div id="listaPrevisao" class="lista-vertical">
+                    </div>
+            </section>
+
+            <footer class="rodape-acoes">
+                <button id="btnVoltar" class="btn-home" title="Nova Busca">
+                    <i class="wi wi-direction-left"></i> Voltar
+                </button>
+            </footer>
+        </section>
+
+    </main>
 
     <script src="assets/js/api.js"></script>
 </body>
